@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi Suhana ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.1);
+  border-radius:25px;
+  padding:45px;
+  text-align:center;
+  color:white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  animation: fadeIn 1.5s ease;
+}
+
+/* Glow text */
+h1{
+  font-size:3rem;
+  text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+#typing{
+  border-right:2px solid white;
+  padding-right:5px;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+/* Paragraph */
+p{
+  margin:20px 0;
+  font-size:1.2rem;
+  opacity:0.9;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:8px;
+  font-size:1rem;
+  transition:0.3s;
+}
+
+.main-btn{
+  background:#ffcc00;
+  color:black;
+}
+
+.secret-btn{
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  color:white;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-900px);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="typing"></h1>
+  <p>You are not just awesome... you're unforgettable ✨</p>
+
+  <button class="main-btn" onclick="showMessage()">Click Me</button>
+  <button class="secret-btn" onclick="secret()">Secret 😏</button>
+</div>
+
+<script>
+/* Typing effect */
+let text = "Hi Suhana 👋";
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 100);
+  }
+}
+type();
+
+/* Main button */
+function showMessage(){
+  alert("Suhana 😊 tum sach me special ho 💖");
+}
+
+/* Secret button */
+function secret(){
+  alert("Sach bataun? Tumhari smile dangerous hai 😌🔥");
+}
+
+/* Hearts */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
